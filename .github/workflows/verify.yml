@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: verify-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   verify:
@@ -70,6 +70,10 @@ jobs:
           if ($LASTEXITCODE) { throw 'Flow tests failed' }
           pwsh -NoLogo -NoProfile -File src/redaktor.ps1 -Action SelfTest
 
+      - name: Check release safeguards
+        shell: pwsh
+        run: ./ci/test-release.ps1
+
       - name: Build and verify the unsigned Windows installer
         shell: pwsh
         run: |
@@ -80,3 +84,43 @@ jobs:
           if ($LASTEXITCODE) { throw 'Integrity self-test failed' }
           $hash = (Get-FileHash $setup.FullName).Hash
           "Verified unsigned Windows x64 build for $env:GITHUB_SHA. SHA-256 $hash" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Simulate a tagged build and release without network writes
+        shell: pwsh
+        run: |
+          ./ci/build-release.ps1 -Tag v1.2.3
+          ./ci/test-publish.ps1
+
+  publish:
+    needs: verify
+    if: >-
+      success() && needs.verify.result == 'success' &&
+      github.repository == 'MrHandley149/podstation' &&
+      github.event.repository.private == false &&
+      github.event_name == 'push' && github.event.created == true &&
+      github.event.deleted == false && startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-2025
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: stable-releases
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require a stable tag on main and verify the versioned installer
+        shell: pwsh
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE) { throw 'Release commit must be on main' }
+          ./ci/build-release.ps1 -Tag $env:GITHUB_REF_NAME
+
+      - name: Verify draft assets and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./ci/publish.ps1

@@ -1,25 +1,35 @@
-# PodStation 1.1 · Poddstation
+# PodStation · Poddstation
 
 A Windows podcast production app by [Lilltorp Utveckling](https://lilltorp.nu/utveckling). Choose Swedish or English for the interface and independently for each podcast. Recordings go through local FLAC conversion, Auphonic mastering, local speech recognition, a private Buzzsprout draft and an editorial review. Publication requires a separate confirmation.
 
-**[Download the Windows x64 installer](https://raw.githubusercontent.com/MrHandley149/podstation/c98db829e371dce23328315cf9f57bc4e4af1d7f/PodStation-1.1-Setup.exe)** · [SHA-256](SHA256SUMS.txt) · [AI handover](HANDOVER.md) · [Sanitized 1.0 source](https://github.com/MrHandley149/podstation/archive/refs/heads/v1.0-source.zip)
+**[Latest Windows release](https://github.com/MrHandley149/podstation/releases/latest)** · [Original 1.1 installer](https://raw.githubusercontent.com/MrHandley149/podstation/c98db829e371dce23328315cf9f57bc4e4af1d7f/PodStation-1.1-Setup.exe) · [SHA-256 for 1.1](SHA256SUMS.txt) · [AI handover](HANDOVER.md) · [Sanitized 1.0 source](https://github.com/MrHandley149/podstation/archive/refs/heads/v1.0-source.zip)
 
 [![Security and Windows build](https://github.com/MrHandley149/podstation/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MrHandley149/podstation/actions/workflows/verify.yml)
 
 ## Automatic checks / Automatiska kontroller
 
-[GitHub Actions](https://github.com/MrHandley149/podstation/actions/workflows/verify.yml) runs on pushes to main, pull requests targeting main, version tags starting with v, Mondays at 05:27 UTC and manual dispatch. The [workflow](.github/workflows/verify.yml) uses a standard Windows runner only while the repository is public. It has read-only repository access. It does not use podcast accounts, signing services, Actions caches or uploaded build artifacts.
+[GitHub Actions](https://github.com/MrHandley149/podstation/actions/workflows/verify.yml) runs on pushes to main, pull requests targeting main, version tags starting with v, Mondays at 05:27 UTC and manual dispatch. The [workflow](.github/workflows/verify.yml) uses a standard Windows runner only while the repository is public. The verify job has read-only repository access. It does not use podcast accounts, signing services, Actions caches or uploaded build artifacts.
 
 1. Gitleaks checks the fetched Git history and working tree for secrets, with redacted output.
 2. pip-audit checks the pinned Python dependencies. Bandit blocks medium and high severity Python findings.
 3. The synthetic flow tests and PowerShell editor self-tests run without live podcast services.
 4. The Windows build compiles the unsigned installer, checks the embedded file list and source matches, and tests hash rejection. The run summary records the build SHA-256. Build timestamps may differ. Use the published checksum for the actual release.
 
-**Svenska** — Klicka på statusmärket för att se körningarna. Vid fel öppnar du jobbet **verify** och steget som markerats rött. Välj **Run workflow** för att köra manuellt. Testbygget raderas med körmiljön. Publicering sker separat.
+**Svenska** — Klicka på statusmärket för att se körningarna. Vid fel öppnar du jobbet **verify** och steget som markerats rött. Välj **Run workflow** för att köra manuellt. Testbygget raderas med körmiljön. En ny versionstagg startar även publiceringen efter godkända kontroller.
+
+### Automatic GitHub Releases / Automatisk publicering
+
+Push a **new stable version tag** such as `v1.2` or `v1.2.1` on a commit already in main. Only tag reviewed code. Pushing a tag is a request to publish. Create and push one version at a time. The tag must be newer than the latest published release. Tag pushes made with the built-in Actions token do not normally trigger a new run.
+
+The **verify** job runs first, including a simulated release with dummy responses. Only after success may the **publish** job run on a new tag push in the original public repository. It stamps temporary source copies with the tag version and rebuilds and checks the unsigned installer on a fresh standard runner. No build artifacts are stored between jobs. Only the release job receives repository write permission. It creates a draft and compares the SHA-256 of every uploaded file with the local installer, checksum file and MIT license before publishing. Check the [latest release](https://github.com/MrHandley149/podstation/releases/latest) for the corresponding checksum. The checksum at the repository root belongs to the original 1.1 release.
+
+If an upload or verification fails, inspect the draft before retrying. The workflow never overwrites an existing release. Manual dispatch, scheduled checks, ordinary pushes and pull requests do not publish. The simulation tests the success path and refuses changed assets, older versions and manual invocations. It does not test GitHub's live write permissions.
+
+**Svenska** — Skicka en ny versionstagg från en granskad commit på huvudgrenen. GitHub publicerar först när säkerhetsgranskningen, testerna och byggkontrollerna är godkända. Hämta installationsfil och kontrollsumma från samma utgåva.
 
 ## Kom igång på svenska
 
-1. Använd Windows 11 x64 med .NET Framework 4.8, Microsoft Edge WebView2 Runtime och Visual C++ x64 Runtime. Avsätt minst 4 GB ledigt utrymme plus plats för avsnitt. Installationen hämtar ungefär 1,3 GB. Kontrollera filens SHA-256 enligt nedan. Installationsprogrammet är osignerat. Kör det som vanlig användare.
+1. Använd Windows 11 x64 med .NET Framework 4.8, Microsoft Edge WebView2 Runtime och Visual C++ x64 Runtime. Avsätt minst 4 GB ledigt utrymme plus plats för avsnitt. Installationen hämtar ungefär 1,3 GB. Hämta installationsfilen och SHA256SUMS.txt från samma utgåva. Exemplen nedan gäller 1.1. Installationsprogrammet är osignerat. Kör det som vanlig användare.
 2. Öppna installationsfilen, svara **y** och vänta på **Installed**. Starta **PodStation 1.1** från Start-menyn. Appen läser inte in någon annans konton, poddar eller gamla jobb.
 3. Öppna **Inställningar**. Lägg till din podd med egna API-nycklar för Buzzsprout och Auphonic. Välj rätt destination, preset, språk och eventuella redaktörsregler. Anslut ChatGPT med ditt eget konto. Kontrollera att extrakrediter är avstängda.
 4. Välj WAV eller FLAC på minst 40 sekunder. Granska kostnader, destination och innehåll innan du startar. Ett privat utkast skapas under produktionen. **Spara utkast på Buzzsprout** uppdaterar texten privat. **Publicera nu** kräver en separat bekräftelse.
@@ -27,7 +37,7 @@ A Windows podcast production app by [Lilltorp Utveckling](https://lilltorp.nu/ut
 
 ## Installation and first run
 
-Use 64-bit Windows 11 on x64, .NET Framework 4.8, [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) and [Microsoft VC++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe). Allow 4 GB free plus working space for episodes. Internet is required. The installer is **unsigned**. Compare the output below with [SHA256SUMS.txt](SHA256SUMS.txt) before running. A checksum detects differences and does not authenticate the publisher. Stop on mismatch. Do not disable Windows security tools.
+Use 64-bit Windows 11 on x64, .NET Framework 4.8, [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) and [Microsoft VC++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe). Allow 4 GB free plus working space for episodes. Internet is required. The installer is **unsigned**. Compare the file with SHA256SUMS.txt from the same release before running. The example below is for 1.1. A checksum detects differences and does not authenticate the publisher. Stop on mismatch. Do not disable Windows security tools.
 
 ```powershell
 Get-FileHash .\PodStation-1.1-Setup.exe -Algorithm SHA256
