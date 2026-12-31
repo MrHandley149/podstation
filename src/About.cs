@@ -10,7 +10,7 @@ partial class App {
  var dialog=new Window{Owner=w,Title=L("Om ","About ")+name,Width=460,MaxWidth=SystemParameters.WorkArea.Width,MaxHeight=SystemParameters.WorkArea.Height-20,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,ResizeMode=ResizeMode.NoResize,ShowInTaskbar=false,Background=w.Background,Foreground=w.Foreground,FontFamily=w.FontFamily,FontSize=15,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
  var green=new SolidColorBrush(Color.FromRgb(18,97,79));
  Action<string,int,bool> line=(text,size,bold)=>panel.Children.Add(new TextBlock{Text=text,FontSize=size,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,5,0,3),FontWeight=bold?FontWeights.SemiBold:FontWeights.Normal,Foreground=bold?green:w.Foreground});
- line(name+"  1.0",27,true);
+ line(name+"  1.1",27,true);
  line(L("Från inspelning till färdigt poddavsnitt.","From recording to finished podcast episode."),15,false);
  panel.Children.Add(new Separator{Margin=new Thickness(0,16,0,10)});
  line("Lilltorp Utveckling",19,true);
@@ -23,6 +23,9 @@ partial class App {
  contact.Inlines.Add(link);panel.Children.Add(contact);
  };
  addLink("lilltorp.nu/utveckling","https://lilltorp.nu/utveckling");
+ line(L("Bygg vidare på Poddstation","Continue developing PodStation"),17,true);
+ line(L("På GitHub finns källkoden och en överlämningsprompt för din AI med en rensad version av 1.0.","GitHub includes the source code and an AI handover prompt with a sanitized copy of version 1.0."),14,false);
+ addLink(L("Öppna överlämningen på GitHub","Open the handover on GitHub"),"https://github.com/MrHandley149/podstation/blob/main/HANDOVER.md");
  var close=new Button{Content=L("Stäng","Close"),IsCancel=true,IsDefault=true,MinWidth=104,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(0,22,0,0),Style=(Style)w.Resources[typeof(Button)],Background=green,Foreground=Brushes.White};
  close.Click+=(s,e)=>dialog.Close();
  panel.Children.Add(close);

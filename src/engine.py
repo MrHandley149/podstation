@@ -344,7 +344,7 @@ class Api:
         if not path.startswith("/api/"): fail("Otillåten leverantörsadress.")
         conn=http.client.HTTPSConnection(self.host,timeout=60,context=ssl.create_default_context())
         try:
-            headers={"Authorization":self.auth,"User-Agent":"Poddstation/1.0","Accept":"application/json"}
+            headers={"Authorization":self.auth,"User-Agent":"Poddstation/1.1","Accept":"application/json"}
             data=None
             if body is not None:
                 data=json.dumps(body).encode();headers["Content-Type"]="application/json"
@@ -363,7 +363,7 @@ class Api:
         body.extend(f"--{boundary}--\r\n".encode())
         c=http.client.HTTPSConnection(self.host,timeout=60,context=ssl.create_default_context())
         try:
-            c.request("POST",f"/api/production/{uid}/upload.json",body,{"Authorization":self.auth,"User-Agent":"Poddstation/1.0","Accept":"application/json","Content-Type":"multipart/form-data; boundary="+boundary});r=c.getresponse();data=r.read()
+            c.request("POST",f"/api/production/{uid}/upload.json",body,{"Authorization":self.auth,"User-Agent":"Poddstation/1.1","Accept":"application/json","Content-Type":"multipart/form-data; boundary="+boundary});r=c.getresponse();data=r.read()
             if not 200<=r.status<300:fail("Vinjetternas uppladdning kunde inte bekräftas. Ingen omkörning.")
             answer=json.loads(data)
             if answer.get("status_code")!=200 or not isinstance(answer.get("data"),dict):fail("Vinjetternas uppladdningskvitto kunde inte verifieras.")
@@ -375,11 +375,11 @@ class Api:
         if self.host!="auphonic.com" or not re.fullmatch(r"[A-Za-z0-9]{22}",uid) or not re.fullmatch(r"p[0-9]+-vinjett-(intro|outro)-[a-f0-9]{12}\.mp3",name) or not 0<expected_size<=20*1024**2:fail("Ogiltig lokal vinjettidentitet.")
         path=f"/api/download/audio-upload/{uid}/{urllib.parse.quote(name,safe='')}";c=http.client.HTTPSConnection(self.host,timeout=30,context=ssl.create_default_context())
         try:
-            c.request("GET",path,headers={"Authorization":self.auth,"User-Agent":"Poddstation/1.0"});r=c.getresponse()
+            c.request("GET",path,headers={"Authorization":self.auth,"User-Agent":"Poddstation/1.1"});r=c.getresponse()
             if r.status in (301,302,303,307,308):
                 loc=r.getheader("Location");u=urllib.parse.urlsplit(loc or "")
                 if u.scheme!="https" or u.hostname!="ab7e85693fce51fdca76bafbd20afa6a.r2.cloudflarestorage.com" or not u.query or u.username or u.password or u.port not in (443,None):fail("Lokal vinjett har okänd lagringsadress.")
-                c.close();c=http.client.HTTPSConnection(u.hostname,timeout=30,context=ssl.create_default_context());c.request("GET",u.path+"?"+u.query,headers={"User-Agent":"Poddstation/1.0"});r=c.getresponse()
+                c.close();c=http.client.HTTPSConnection(u.hostname,timeout=30,context=ssl.create_default_context());c.request("GET",u.path+"?"+u.query,headers={"User-Agent":"Poddstation/1.1"});r=c.getresponse()
             if r.status!=200:fail("Auphonic kan inte läsa tillbaka den lokala vinjettens bytes. Bearbetningen startas inte.")
             if r.getheader("Content-Length") and int(r.getheader("Content-Length"))!=expected_size:fail("Lokal vinjett har oväntad storlek.")
             data=r.read(expected_size+1)
@@ -402,7 +402,7 @@ class Api:
         if any(ord(c)>126 or ord(c)<=32 for c in u.query):fail("Leverantörens signerade ljudadress är inte korrekt kodad.")
         dest=encoded_path+("?"+u.query if u.query else "")
         try:
-            headers={"User-Agent":"Poddstation/1.0"}
+            headers={"User-Agent":"Poddstation/1.1"}
             if auth: headers["Authorization"]=self.auth
             if method=="GET":
                 c.request("GET",dest,headers=headers)

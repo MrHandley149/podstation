@@ -11,9 +11,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Linq;
 using D=System.Collections.Generic.Dictionary<string,object>;
-[assembly:System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly:System.Reflection.AssemblyFileVersion("1.0.0.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("1.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.0.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("1.1")]
 [assembly:System.Reflection.AssemblyCompany("Lilltorp Utveckling")]
 [assembly:System.Reflection.AssemblyProduct("PodStation")]
 [assembly:System.Reflection.AssemblyTitle("Poddstation / PodStation")]
@@ -223,7 +223,7 @@ partial class App {
  }
  }catch(IOException){}catch(ArgumentException){}catch(InvalidOperationException){}catch(IndexOutOfRangeException){}catch(KeyNotFoundException){}
  w.Closing+=(s,e)=>{if(waiting){cancelUsage=true;return;}if(busy){e.Cancel=true;w.WindowState=WindowState.Minimized;}};
- w.Title+=" 1.0";
+ w.Title+=" 1.1";
  Btn("About").Click+=(s,e)=>About();
  new Application().Run(w);
  }}
