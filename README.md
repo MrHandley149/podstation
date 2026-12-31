@@ -4,6 +4,19 @@ A Windows podcast production app by [Lilltorp Utveckling](https://lilltorp.nu/ut
 
 **[Download the Windows x64 installer](https://raw.githubusercontent.com/MrHandley149/podstation/c98db829e371dce23328315cf9f57bc4e4af1d7f/PodStation-1.1-Setup.exe)** · [SHA-256](SHA256SUMS.txt) · [AI handover](HANDOVER.md) · [Sanitized 1.0 source](https://github.com/MrHandley149/podstation/archive/refs/heads/v1.0-source.zip)
 
+[![Security and Windows build](https://github.com/MrHandley149/podstation/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MrHandley149/podstation/actions/workflows/verify.yml)
+
+## Automatic checks / Automatiska kontroller
+
+[GitHub Actions](https://github.com/MrHandley149/podstation/actions/workflows/verify.yml) runs on pushes to main, pull requests targeting main, version tags starting with v, Mondays at 05:27 UTC and manual dispatch. The [workflow](.github/workflows/verify.yml) uses a standard Windows runner only while the repository is public. It has read-only repository access. It does not use podcast accounts, signing services, Actions caches or uploaded build artifacts.
+
+1. Gitleaks checks the fetched Git history and working tree for secrets, with redacted output.
+2. pip-audit checks the pinned Python dependencies. Bandit blocks medium and high severity Python findings.
+3. The synthetic flow tests and PowerShell editor self-tests run without live podcast services.
+4. The Windows build compiles the unsigned installer, checks the embedded file list and source matches, and tests hash rejection. The run summary records the build SHA-256. Build timestamps may differ. Use the published checksum for the actual release.
+
+**Svenska** — Klicka på statusmärket för att se körningarna. Vid fel öppnar du jobbet **verify** och steget som markerats rött. Välj **Run workflow** för att köra manuellt. Testbygget raderas med körmiljön. Publicering sker separat.
+
 ## Kom igång på svenska
 
 1. Använd Windows 11 x64 med .NET Framework 4.8, Microsoft Edge WebView2 Runtime och Visual C++ x64 Runtime. Avsätt minst 4 GB ledigt utrymme plus plats för avsnitt. Installationen hämtar ungefär 1,3 GB. Kontrollera filens SHA-256 enligt nedan. Installationsprogrammet är osignerat. Kör det som vanlig användare.
