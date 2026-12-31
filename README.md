@@ -9,3 +9,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --require-hashes -r requirements.txt
 .\.venv\Scripts\python.exe -B test_flow.py
 ```
+
+## License / Licens
+
+Lilltorp Utveckling licenses the original PodStation source code and AI handover under the [MIT License](LICENSE). You may use, modify and distribute them, including commercially. Keep the copyright and permission notice in copies or substantial portions.
+
+Poddstations egen källkod och AI-överlämning omfattas av [MIT-licensen](LICENSE). Du får använda, ändra och sprida materialet även kommersiellt. Behåll upphovsrätts- och licenstexten i kopior och väsentliga delar.
+
+Third-party software, models, services and user audio are outside this grant. Their respective terms apply.
