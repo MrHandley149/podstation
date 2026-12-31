@@ -1,0 +1,141 @@
+Poddstation|PodStation
+Förkontroll|Preflight
+Ladda upp till Auphonic|Upload to Auphonic
+Bearbetning|Processing
+Hämta ljud|Download audio
+Reklamkontroll|Ad check
+Transkribering|Transcription
+Buzzsprout-utkast|Buzzsprout draft
+Redaktör|Editor
+Granskning|Review
+Kontroll av tid och abonnemang|Checking time and plan
+Lokal kopia av inspelningen|Local recording copy
+Råljud till valt Auphonic-konto|Source audio sent to Auphonic
+Ljudbehandling med vald preset|Audio processing with the chosen preset
+Hämtning av mastern|Master download
+Kontroll av vinjetter och reklam|Jingle and ad check
+Lokalt transkript|Local transcript
+Privat ljudutkast|Private audio draft
+Titel och beskrivning|Title and description
+Granskning och sparande|Review and save
+Privat utkast klart|Private draft saved
+Stopp · |Stopped · 
+Steg |Step 
+ av 10 · | of 10 · 
+. Klart.|. Complete.
+Kontrollera meddelandet ovan.|See the message above.
+Tillbaka visar tidigare steg utan att köra om dem.|Back shows earlier steps without running them again.
+Ändringar har inte sparats på Buzzsprout.|Changes have not been saved to Buzzsprout.
+Granska avsnittet|Review episode
+Simulering · |Simulation · 
+Privat utkast · |Private draft · 
+Spara utkast på Buzzsprout|Save draft to Buzzsprout
+Publicera nu…|Publish now…
+Simulering. Inget skickas till Buzzsprout.|Simulation. Nothing will be sent to Buzzsprout.
+Hämtar tillgänglig tid…|Checking available time…
+Arbetar…|Working…
+Avbryter kontrollen…|Cancelling check…
+Väntar på ChatGPT · |Waiting for ChatGPT · 
+Avsnittet sparas efter varje klart moment.|Your episode is saved after each completed step.
+Öppna sparat avsnitt|Open saved episode
+Starta bearbetning och skapa privat utkast|Start processing and create a private draft
+Simulering · Utkast sparat lokalt.|Simulation · Draft saved locally.
+✓  Utkast sparat på Buzzsprout kl. |✓  Draft saved to Buzzsprout at 
+  ·  Avsnittet är privat.|  ·  The episode is private.
+Arbetet stannade. Kontrollera installationen och anslutningen. |Processing stopped. Check your installation and connection. 
+Fortsätt från sparat steg|Resume from saved step
+Poddstation · Simulering|PodStation · Simulation
+Välj Poddstations inloggningsfönster i aktivitetsfältet. Kontrollera att du är inloggad på rätt konto.|Select the PodStation sign-in window on your taskbar. Check that you are using the right account.
+Logga in med samma ChatGPT-konto som redaktören. När reglagen stämmer fortsätter Poddstation automatiskt.|Sign in with the editor’s ChatGPT account. PodStation will continue automatically after verification.
+Inloggningsfönstret gick inte att öppna. Kontrollera att Usage.exe finns i Poddstations mapp.|Could not open sign-in. Check that Usage.exe is in the PodStation folder.
+Publicera ”|Publish “
+” i |” on 
+ nu?| now?
+Publicera|Publish
+Publicerat|Published
+WAV eller FLAC|WAV or FLAC
+Fortsätt · |Resume · 
+Auphonic är klart. Fortsätt med ljudkontroll och därefter privat utkast. Ingen ny Auphonic-körning.|Auphonic has finished. Resume the audio check and create a private draft without reprocessing.
+Välj Fortsätt. Poddstation kontrollerar abonnemang och extrakrediter i bakgrunden.|Choose Resume. PodStation will check your plan and credit settings in the background.
+Senaste avsnittet · Nästa steg är |Last episode · Next step is 
+← Tillbaka|← Back
+Visa filer|Show files
+Till aktuellt steg|Current step
+Sparar titel och beskrivning. Avsnittet förblir privat.|Save the title and description. Your episode stays private.
+Sparar och publicerar på Buzzsprout när du bekräftar.|Save and publish on Buzzsprout once you confirm.
+Stäng appen|Close app
+Inställningar|Settings
+Nytt avsnitt|New episode
+Välj podd, kontrollera ljudinställningarna och välj en ljudfil.|Choose a podcast, check the audio settings and select a recording.
+Fortsätt redigera|Continue editing
+Podd|Podcast
+Auphonic-konto|Auphonic account
+Preset och vinjetter|Preset and jingles
+Inspelning|Recording
+Välj ljudfil|Choose audio file
+Avsnittsnamn|Episode name
+Filnamnssuffix (valfritt)|Filename suffix (optional)
+Tomt behåller tidigare filnamnsregler. Gäller nya produktioner.|Leave blank for default naming. Applies to new productions.
+Välj titel|Select a title
+Redaktörens faktakoll|Editor’s fact check
+Avsnittsbeskrivning|Episode description
+Öppna ChatGPT i Poddstation|Open ChatGPT in PodStation
+Kontrollera abonnemang och extrakrediter. Stäng fönstret efter inloggningen.|Check your plan and credit settings. Close the window after signing in.
+Avbryt väntan|Stop waiting
+Publicera…|Publish…
+Öppna senaste sparade avsnittet|Open last saved episode
+Poddar|Podcasts
+Spara podd|Save podcast
+Välj podd eller lägg till en ny|Choose a podcast or add a new one
+Visningsnamn i appen|Display name in the app
+Tal och redaktörstext|Speech and editorial language
+Standardval för nya avsnitt|Defaults for new episodes
+Namnet i Buzzsprout ändras inte. Tomma regler behåller befintliga svenska redaktörsregler för svenska avsnitt.|This does not rename the show on Buzzsprout. Leave the rules blank to retain existing Swedish rules for Swedish episodes.
+Anslutningar|Connections
+Nycklar skyddas av Windows. Lämna fälten tomma för att behålla sparade nycklar.|Windows protects your keys. Leave these fields blank to keep saved keys.
+Buzzsprout API-nyckel|Buzzsprout API key
+Auphonic API-nyckel|Auphonic API key
+Hämta poddar och presets|Load podcasts and presets
+Destination på Buzzsprout|Buzzsprout destination
+Kontonamn i appen|Account name in the app
+Auphonic-preset|Auphonic preset
+Välj en preset med en MP3-fil. Hela ljudet behålls, även eventuell reklam. För intro och outro väljer du motsvarande lokala MP3-filer.|Choose a preset that outputs one MP3. All audio is retained, including any ads. For intro and outro tracks, choose the corresponding local MP3 files.
+Välj intro|Choose intro
+Välj outro|Choose outro
+Redaktörsregler för podden|Podcast editorial rules
+Ange till exempel ton, tilltal och hur gäster ska presenteras. Reglerna skickas till ChatGPT med transkriptet.|Describe the tone, audience and how to introduce guests. ChatGPT receives these rules with the transcript.
+Språkbytet startar om appen. Spara först eventuella ändringar under Poddar. Avsnittens språk väljs separat för varje podd.|Changing the language restarts the app. Save any changes in Podcasts first. Each podcast has its own language.
+Anslut ChatGPT|Connect ChatGPT
+För en ny installation. Om du redan är ansluten behöver du inte göra något här.|For new installations. Skip this if you are already connected.
+E-postadress för ChatGPT|ChatGPT email address
+Vid den första anslutningen öppnas webbläsaren för ditt godkännande. Kontroll av extrakrediter sker sedan i bakgrunden.|Your browser opens for initial approval. Credit checks then run in the background.
+Komprimerar råfil till FLAC|Compressing the recording to FLAC
+Laddar upp ljudfil till Auphonic|Uploading audio to Auphonic
+Auphonic bearbetar ljudet|Auphonic is processing audio
+Hämtar färdigt ljud|Downloading processed audio
+Kontrollerar reklam och transkriberar slutfilen|Checking the final audio for ads
+Transkriberar slutfilen|Transcribing the final audio
+Skapar privat utkast i Buzzsprout|Creating a private Buzzsprout draft
+Poddredaktören arbetar|The editor is working
+Kontrollerar abonnemang och spärr för extrakrediter i bakgrunden…|Checking your subscription and credit settings…
+Kontrollen är klar. Fortsätter automatiskt…|Check complete. Continuing automatically…
+Kontrollen avbröts. Ingen text skickades.|Check cancelled. No text was sent.
+Utkastet är sparat.|Draft saved.
+Publicerat.|Published.
+Inspelningen behöver minst 40 sekunder för säker reklamkontroll.|Select a recording of at least 40 seconds for ad detection.
+Den inkluderade tiden räcker inte för inspelningen.|Not enough included time for this recording.
+Anslut ChatGPT under Inställningar.|Connect ChatGPT in Settings.
+Välj en podd.|Choose a podcast.
+Den här inspelningen är redan publicerad.|This episode has already been published.
+Avsnittet är redan publicerat.|This episode has already been published.
+Buzzsprout kunde inte visa återstående tid för vald podd. Kontrollera inloggningen.|Buzzsprout could not confirm the remaining time. Check your sign-in.
+
+Kunde inte läsa reglagen. Öppna ChatGPT i Poddstation och välj Inställningar → Användning.|Open ChatGPT in PodStation and choose Settings → Usage.
+Kunde inte verifiera kreditspärren. Kontrollera att Tillåt andra appar att använda krediter är avstängt i Inställningar → Användning.|Confirm that other apps cannot use extra credits under Settings → Usage.
+Öppna ChatGPT i Poddstation och kontrollera reglagen för Poddstation under Användning. Ett eller flera är avstängda. Om du inte känner igen alla anslutningar, avbryt väntan.|A PodStation plan permission is off. Check the connections in ChatGPT before continuing.
+Kontrollera under Användning att Poddstation är ansluten. Om reglaget redan är på kan kontrollen inte läsa sidan. Avbryt i så fall väntan.|Check that PodStation is connected. Stop waiting if the setting is already on.
+Stäng av Tillåt andra appar att använda krediter i ChatGPT. Låt Poddstations tillgång till abonnemanget vara på.|Disable credit use for other apps. Keep PodStation plan access enabled.
+Öppna ChatGPT i Poddstation och logga in med samma konto som redaktören. Om du redan är inloggad, kontrollera att e-postadressen visas under Inställningar → Konto.|Open ChatGPT in PodStation and sign in with the editor’s account.
+Kunde inte läsa ChatGPT. Kontrollera internetanslutningen och öppna ChatGPT i Poddstation. Avbryt väntan om felet kvarstår.|Check your internet connection and open ChatGPT in PodStation.
+Kontot går inte att bekräfta. Öppna ChatGPT i Poddstation och välj samma konto som redaktören.|Sign in to ChatGPT with the account used by the editor.
+Om|About

@@ -1,0 +1,17 @@
+build/
+*.exe
+*.dll
+*.zip
+*.pyc
+__pycache__/
+*.dpapi
+.env*
+*.wav
+*.flac
+*.mp3
+*.json
+*.log
+test-install/
+test-final/
+verification/
+.venv/

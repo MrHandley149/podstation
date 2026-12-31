@@ -1,0 +1,96 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="Poddstation" Width="760" Height="580" MinWidth="490" MinHeight="350" WindowStartupLocation="CenterScreen" Background="#FAFBFA" Foreground="#182723" FontFamily="Segoe UI" FontSize="16">
+<Window.Resources>
+<Style xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Key="ReviewFeedback" TargetType="StackPanel">
+<Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Status}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+</Style>
+<Style TargetType="Button">
+<Setter Property="Height" Value="42"/><Setter Property="Background" Value="#E7EFEC"/><Setter Property="Foreground" Value="#154F43"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border Name="Box" Background="{TemplateBinding Background}" CornerRadius="7" Padding="16,0"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".83"/></Trigger>
+<Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".65"/></Trigger>
+<Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Background" Value="#DFE5E3"/><Setter TargetName="Box" Property="TextElement.Foreground" Value="#485953"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+</Window.Resources>
+<DockPanel>
+<Border DockPanel.Dock="Bottom" Background="#EDF3F0" Padding="20,10">
+<StackPanel>
+<TextBlock Name="Where" FontWeight="SemiBold" TextWrapping="Wrap"/>
+<ProgressBar Name="Overall" Height="9" Margin="0,6" Foreground="#12614F" Maximum="10"/>
+<UniformGrid Name="Chain" Columns="5"/>
+<DockPanel Name="History" Visibility="Collapsed" Margin="0,6,0,0">
+<Button Name="Previous" Height="34" Content="← Tillbaka"/>
+<Button Name="Folder" Height="34" DockPanel.Dock="Right" Content="Visa filer" Visibility="Collapsed"/><Button Name="Current" Height="34" DockPanel.Dock="Right" Content="Till aktuellt steg" Visibility="Collapsed"/>
+<TextBlock Name="Detail" FontSize="13" VerticalAlignment="Center" Margin="8,0" TextWrapping="Wrap"/>
+</DockPanel>
+</StackPanel></Border>
+<Border Name="ReviewBar" Background="#FAFBFA" DockPanel.Dock="Bottom" Visibility="Collapsed" BorderBrush="#D4E1DB" BorderThickness="0,1,0,0" Padding="16,6,16,8">
+<StackPanel>
+<StackPanel Name="Feedback"/>
+<Border Name="SavedNotice" Visibility="Collapsed" Background="#DBF3E6" CornerRadius="6" Padding="12,7" Margin="0,0,0,6">
+<TextBlock Name="SavedText" TextWrapping="Wrap" Foreground="#10533E" FontWeight="SemiBold"/>
+</Border>
+<Grid Name="Buttons"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+<StackPanel Name="SaveSlot" Margin="0,0,8,0">
+<TextBlock Name="SaveHint" Text="Sparar titel och beskrivning. Avsnittet förblir privat." Foreground="#475C54" TextWrapping="Wrap" FontSize="13" Margin="0,4,0,0"/>
+</StackPanel>
+<StackPanel Name="PublishSlot" Grid.Column="1" Margin="0,0,8,0">
+<TextBlock Text="Sparar och publicerar på Buzzsprout när du bekräftar." Foreground="#475C54" TextWrapping="Wrap" FontSize="13" Margin="0,4,0,0"/>
+</StackPanel>
+<StackPanel Name="NewSlot" Grid.Column="2" Orientation="Horizontal"><Button Name="Done" Visibility="Collapsed" Content="Stäng appen" Background="#12614F" Foreground="White" Margin="8,0,0,0"/></StackPanel>
+</Grid></StackPanel></Border>
+<ScrollViewer Name="Scroll" Background="#FAFBFA" VerticalScrollBarVisibility="Auto">
+<StackPanel Name="Page" Margin="26,8" MaxWidth="610">
+<DockPanel><Button Name="About" Content="Om" DockPanel.Dock="Right" Margin="8,0,0,0" Height="36"/><Button Name="Settings" Content="Inställningar" DockPanel.Dock="Right" Height="36"/><TextBlock Name="Heading" Text="Nytt avsnitt" FontSize="26" FontWeight="SemiBold"/>
+</DockPanel>
+<TextBlock Name="Sub" Text="Välj podd, kontrollera ljudinställningarna och välj en ljudfil." Foreground="#536760" Margin="0,2,0,6"/>
+<Border Name="Outcome" Visibility="Collapsed" CornerRadius="10" Background="#E5F4EB" Padding="20,16" Margin="0,14">
+<StackPanel><TextBlock Name="OutcomeTitle" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#125344"/>
+<TextBlock Name="OutcomeInfo" TextWrapping="Wrap" FontSize="16" Margin="0,10,0,12"/>
+<Button Name="EditAgain" Content="Fortsätt redigera" HorizontalAlignment="Left" Background="White"/></StackPanel></Border>
+<StackPanel Name="Form">
+<TextBlock Text="Podd" FontWeight="SemiBold"/>
+<DockPanel Margin="0,4,0,10">
+<TextBlock Name="ShowLanguage" DockPanel.Dock="Right" FontWeight="SemiBold" Foreground="#12614F" Margin="12,0,0,0" VerticalAlignment="Center"/>
+<ComboBox Name="Podcast" Height="40" VerticalContentAlignment="Center"/>
+</DockPanel>
+<UniformGrid Name="AudioOptions" Columns="2" Margin="0,0,0,10">
+<StackPanel Margin="0,0,8,0"><TextBlock Text="Auphonic-konto" FontWeight="SemiBold"/><ComboBox Name="Account" Height="38" VerticalContentAlignment="Center"></ComboBox></StackPanel>
+<StackPanel><TextBlock Text="Preset och vinjetter" FontWeight="SemiBold"/><ComboBox Name="Preset" Height="38" VerticalContentAlignment="Center"></ComboBox></StackPanel>
+</UniformGrid><TextBlock Text="Inspelning" FontWeight="SemiBold" Margin="0,0,0,8"/>
+<DockPanel><Button Name="Choose" Content="Välj ljudfil" DockPanel.Dock="Right"/><TextBlock Name="File" Text="WAV eller FLAC" Foreground="#536760" VerticalAlignment="Center" Margin="0,0,12,0" TextTrimming="CharacterEllipsis"/></DockPanel>
+<UniformGrid Columns="2" Margin="0,0,0,4"><StackPanel Margin="0,0,8,0"><TextBlock Text="Avsnittsnamn" Margin="0,10,0,6" FontWeight="SemiBold"/>
+<TextBox Name="Episode" Height="39" Padding="12,0" VerticalContentAlignment="Center" BorderBrush="#ABBAB4" MaxLength="100"/></StackPanel><StackPanel Name="SuffixBox"><TextBlock Text="Filnamnssuffix (valfritt)" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,10,0,6"/><TextBox Name="Suffix" MaxLength="40" Height="39" Padding="10,0" VerticalContentAlignment="Center" ToolTip="Tomt behåller tidigare filnamnsregler. Gäller nya produktioner." /></StackPanel></UniformGrid>
+</StackPanel>
+<StackPanel Name="Review" Visibility="Collapsed">
+<Grid Name="ReviewGrid">
+<Grid.ColumnDefinitions><ColumnDefinition Width="32*"/><ColumnDefinition Width="68*"/></Grid.ColumnDefinitions>
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<StackPanel Name="Choices" Margin="0,0,24,0">
+<TextBlock Text="Välj titel" FontWeight="SemiBold"/>
+<StackPanel Name="Titles"/>
+<Expander Header="Redaktörens faktakoll" Margin="0,10,0,0"><TextBlock Name="Facts" TextWrapping="Wrap" Margin="0,6,0,0"/></Expander>
+</StackPanel>
+<StackPanel Name="Copy" Grid.Column="1">
+<TextBlock Text="Avsnittsbeskrivning" Margin="0,0,0,6" FontWeight="SemiBold"/>
+<TextBox Name="Description" MinHeight="180" Padding="12,9" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" TextWrapping="Wrap" AcceptsReturn="True" BorderBrush="#ABBAB4"/>
+</StackPanel>
+</Grid>
+</StackPanel>
+<TextBlock Name="Status" Text="" TextWrapping="Wrap" Foreground="#475C54" Margin="0,10,0,10"/>
+<Button Name="Usage" Content="Öppna ChatGPT i Poddstation" Visibility="Collapsed" Margin="0,0,0,6" ToolTip="Kontrollera abonnemang och extrakrediter. Stäng fönstret efter inloggningen."/>
+<Button Name="CancelUsage" Content="Avbryt väntan" Visibility="Collapsed" Margin="0,0,0,6"/>
+<Button Name="Go" Background="#12614F" Foreground="White" Content="Starta bearbetning och skapa privat utkast" Visibility="Collapsed" IsEnabled="False"/>
+<Button Name="Publish" Visibility="Collapsed" Content="Publicera…" Margin="0,10,0,0"/>
+<Button Name="Resume" Visibility="Collapsed" Content="Öppna senaste sparade avsnittet" Margin="0,10,0,0"/>
+<Button Name="Back" Visibility="Collapsed" Content="Nytt avsnitt" Margin="0,10,0,0"/>
+</StackPanel></ScrollViewer></DockPanel></Window>
+
+
+
+
+
+

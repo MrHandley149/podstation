@@ -1,0 +1,51 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="Inställningar" Width="700" Height="750" MinWidth="490" MinHeight="390" WindowStartupLocation="CenterOwner" Background="#F6FAF8" FontFamily="Segoe UI" Foreground="#182723" FontSize="15">
+<Window.Resources>
+<Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,6,0,4"/></Style>
+<Style TargetType="TextBox"><Setter Property="Padding" Value="8,6"/><Setter Property="BorderBrush" Value="#93AFA5"/></Style>
+<Style TargetType="ComboBox"><Setter Property="Height" Value="35"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+<Style TargetType="PasswordBox"><Setter Property="Padding" Value="8,6"/></Style>
+<Style TargetType="Button"><Setter Property="Padding" Value="14,8"/><Setter Property="Background" Value="#E1EEE8"/><Setter Property="BorderThickness" Value="0"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#145543"/><Setter Property="Cursor" Value="Hand"/></Style>
+</Window.Resources>
+<DockPanel Margin="22,10">
+<TextBlock Name="Note" DockPanel.Dock="Bottom" FontWeight="SemiBold" Foreground="#814523"/>
+<TextBlock Text="Inställningar" DockPanel.Dock="Top" FontSize="25" FontWeight="SemiBold"/>
+<TabControl Name="Options" Padding="14" Background="White" BorderBrush="#CDDDD5">
+<TabItem Header="Poddar" Padding="14,8">
+<DockPanel>
+<Button Name="save" Content="Spara podd" DockPanel.Dock="Bottom" Background="#12614F" Foreground="White" Margin="0,12,0,0"/>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,14,0">
+<TextBlock Text="Välj podd eller lägg till en ny" FontWeight="SemiBold"/>
+<ComboBox Name="List"/>
+<UniformGrid Columns="2" Margin="0,5,0,0">
+<StackPanel Margin="0,0,8,0"><TextBlock Text="Visningsnamn i appen"/><TextBox Name="NameField" MaxLength="90"/></StackPanel>
+<StackPanel><TextBlock Text="Tal och redaktörstext"/><ComboBox Name="Lang"><ComboBoxItem>Svenska</ComboBoxItem><ComboBoxItem>English</ComboBoxItem></ComboBox></StackPanel>
+</UniformGrid>
+<StackPanel Name="Provider">
+<TextBlock Text="Anslutningar" FontWeight="SemiBold" Margin="0,12,0,2"/>
+<TextBlock Text="Nycklar skyddas av Windows. Lämna fälten tomma för att behålla sparade nycklar." Foreground="#536760"/>
+<UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><TextBlock Text="Buzzsprout API-nyckel"/><PasswordBox Name="BKey"/></StackPanel><StackPanel><TextBlock Text="Auphonic API-nyckel"/><PasswordBox Name="AKey"/></StackPanel></UniformGrid>
+<Button Name="discover" Content="Hämta poddar och presets" Margin="0,10,0,4"/>
+<TextBlock Text="Destination på Buzzsprout"/><ComboBox Name="Buzz"/>
+<UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><TextBlock Text="Kontonamn i appen"/><TextBox Name="AccountName"/></StackPanel><StackPanel><TextBlock Text="Auphonic-preset"/><ComboBox Name="Presets"/></StackPanel></UniformGrid>
+<TextBlock Text="Välj en preset med en MP3-fil. Hela ljudet behålls, även eventuell reklam. För intro och outro väljer du motsvarande lokala MP3-filer." Foreground="#536760"/>
+<DockPanel Margin="0,4"><Button Name="PickIntro" DockPanel.Dock="Right" Content="Välj intro" Width="125"/><TextBox Name="Intro"/></DockPanel>
+<DockPanel><Button Name="PickOutro" DockPanel.Dock="Right" Content="Välj outro" Width="125"/><TextBox Name="Outro"/></DockPanel>
+</StackPanel>
+<TextBlock Text="Redaktörsregler för podden" FontWeight="SemiBold" Margin="0,12,0,2"/>
+<TextBlock Text="Ange till exempel ton, tilltal och hur gäster ska presenteras. Reglerna skickas till ChatGPT med transkriptet." Foreground="#536760"/>
+<TextBox Name="Rules" Height="112" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxLength="6000"/>
+</StackPanel></ScrollViewer></DockPanel></TabItem>
+<TabItem Header="Språk / Language" Padding="14,8"><StackPanel>
+<TextBlock Text="Appens språk / App language" FontWeight="SemiBold"/>
+<ComboBox Name="UI"><ComboBoxItem>Svenska · Poddstation</ComboBoxItem><ComboBoxItem>English · PodStation</ComboBoxItem></ComboBox>
+<TextBlock Text="Språkbytet startar om appen. Spara först eventuella ändringar under Poddar. Avsnittens språk väljs separat för varje podd."/>
+<Button Name="language" Content="Byt språk / Apply language" Margin="0,12"/>
+</StackPanel></TabItem>
+<TabItem Header="ChatGPT" Padding="14,8"><StackPanel>
+<TextBlock Text="Anslut ChatGPT" FontWeight="SemiBold"/>
+<TextBlock Text="För en ny installation. Om du redan är ansluten behöver du inte göra något här."/>
+<TextBlock Text="E-postadress för ChatGPT"/><TextBox Name="Email"/>
+<Button Name="connect" Content="Anslut ChatGPT" Margin="0,12"/>
+<TextBlock Text="Vid den första anslutningen öppnas webbläsaren för ditt godkännande. Kontroll av extrakrediter sker sedan i bakgrunden."/>
+</StackPanel></TabItem>
+</TabControl></DockPanel></Window>

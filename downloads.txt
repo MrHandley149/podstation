@@ -1,0 +1,12 @@
+python.zip 52B9775FE08EB7344068FB2EA161482CD78FDCCBBE921603271CD60AAAEC5964 https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip
+shell.zip 8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48 https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x64.zip
+pip.whl 5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl
+swedish-model/config.json 140DB3A6A718F234E0B6DDBD12841FDE9180B97B8689840601D4F4ACC8C1D4E1 https://huggingface.co/KBLab/kb-whisper-small/resolve/3564d61a42fc210ceaa55a22a96dd64478959c78/config.json
+swedish-model/model.bin 58BF16E6878108F898C4DB7983D0F4EC01C4891500F7A2B3A2C9CE98B3C0029D https://huggingface.co/KBLab/kb-whisper-small/resolve/3564d61a42fc210ceaa55a22a96dd64478959c78/model.bin
+swedish-model/preprocessor_config.json A6A76D28C93EDB273669EB9E0B0636A2BDDBB1272C3261E47B7CA6DFDBAC1B8D https://huggingface.co/KBLab/kb-whisper-small/resolve/3564d61a42fc210ceaa55a22a96dd64478959c78/preprocessor_config.json
+swedish-model/tokenizer.json B2EDA7F36F7CA45F3BE94A568F1623453B4246083013DFE5DB3FE43B9B35DD1B https://huggingface.co/KBLab/kb-whisper-small/resolve/3564d61a42fc210ceaa55a22a96dd64478959c78/tokenizer.json
+swedish-model/vocabulary.json 5AD28279DB5E546349708B9A74736E2C018737AC5A600F1048F1F26C99B85B47 https://huggingface.co/KBLab/kb-whisper-small/resolve/3564d61a42fc210ceaa55a22a96dd64478959c78/vocabulary.json
+english-model/config.json 666A9605530AC1F61FA8177F3702B4DACEC9966749E42610839FCC32661D5FAE https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/config.json
+english-model/model.bin 62B2A45B05EE59ACB4A5341B33EE35E041395D378D418A18ACFE4C9E768EE37A https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/model.bin
+english-model/tokenizer.json 929C5252409436DCE1B38A75D1ABBCB5E132D170D8E324E4E04ED915FA2D22DF https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/tokenizer.json
+english-model/vocabulary.txt FF77588746D3A2595D32AB5B69FFD7B95CE2441AC57533CB66FC3EB575A115CF https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/vocabulary.txt
