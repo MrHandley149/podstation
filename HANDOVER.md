@@ -8,6 +8,8 @@
 
 The 1.0 source is a privacy-adapted development baseline. It includes security and portability fixes. Original private presets, audio references, previous-job migration, personal contact details and local accounts are omitted. Use 1.1 for installation. The public baseline retains complete mastered audio, including any provider branding. It does not contain a licensed copy of anyone’s jingles.
 
+[MIT License](LICENSE) applies to the original source and this prompt. Keep the notice when distributing copies or substantial portions. Third-party terms still apply.
+
 ## Copy this prompt
 
 ```text

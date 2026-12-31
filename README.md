@@ -75,3 +75,11 @@ pip-audit --no-deps --disable-pip -r requirements.txt
 ```
 
 Speech models are downloaded from [KBLab](https://huggingface.co/KBLab/kb-whisper-small) and [Systran](https://huggingface.co/Systran/faster-whisper-small.en). Review their model cards and applicable terms. See [WebView2 license](WebView2-LICENSE.txt) and [notices](WebView2-NOTICE.txt). Third-party software, models and cloud services remain subject to their own terms.
+
+## License / Licens
+
+Lilltorp Utveckling licenses the original PodStation source code and AI handover under the [MIT License](LICENSE). You may use, modify and distribute them, including commercially. Keep the copyright and permission notice in copies or substantial portions.
+
+Poddstations egen källkod och AI-överlämning omfattas av [MIT-licensen](LICENSE). Du får använda, ändra och sprida materialet även kommersiellt. Behåll upphovsrätts- och licenstexten i kopior och väsentliga delar.
+
+Third-party software, models, services and user audio are outside this grant. Their respective terms apply.
